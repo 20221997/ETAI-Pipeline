@@ -103,11 +103,45 @@ Gap (train - validation): 0.000
 The Dummy model provides a baseline of 54.9% validation accuracy. It has a gap of approximately zero because it always predicts the majority class.
 
 However, its recall for class 1 is 0%, meaning that it does not identify any of the people who actually reoffended. Therefore, accuracy alone is not sufficient to evaluate the performance of this type of classification problem.
-\n
-\n
-\n
-\n
 
+## Week 12 - Conclusions:
+
+#### XGBoost without Anomaly Score:
+- ROC AUC: 0.721
+- Standard deviation: 0.013
+- Accuracy: 0.674
+- F1: 0.600
+- Gap (train - validation): +0.027
+
+#### Conclusions:
+This model achieves the highest ROC AUC and presents the smallest gap between training and validation performance, giving us less evidence of possible overfitting compared to the other experiments.
+
+#### XGBoost with Isolation Forest:
+- ROC AUC: 0.714
+- Standard deviation: 0.013
+- Accuracy: 0.667
+- F1: 0.599
+- Gap (train - validation): +0.034
+
+#### Conclusions:
+After adding the anomaly score using Isolation Forest, the performance of the model decreased slightly. Besides the decrease in ROC AUC, the gap between training and validation increased, giving us more evidence of possible overfitting.
+
+#### XGBoost with Local Outlier Factor (LOF):
+- ROC AUC: 0.715
+- Standard deviation: 0.013
+- Accuracy: 0.672
+- F1: 0.603
+- Gap (train - validation): +0.036
+
+#### Conclusions:
+This model performs slightly better than the model with Isolation Forest in terms of ROC AUC. Although it achieves the highest F1 score, its ROC AUC is still lower than the model without anomaly detection. It also presents the highest gap between training and validation performance.
+
+#### Best Model:
+Based on ROC AUC and the train-validation gap, XGBoost without anomaly detection performs better in these experiments. Adding the anomaly score did not improve the ROC AUC of the model.
+
+Besides that, all three final models selected the same two features (age and priors_count). The anomaly score was not selected as a relevant feature by either method.
+
+With these results, we can conclude that adding the anomaly score did not improve the model's performance according to our selection metric. However, these results are not sufficient to conclude whether individuals who reoffend are more likely to be outliers.
 
 
 
