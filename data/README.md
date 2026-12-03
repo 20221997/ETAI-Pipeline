@@ -188,3 +188,5 @@ However, its advantage over Logistic Regression is only 0.4 percentage points, w
 Random Forest achieves the highest recall for class 1 (58%), which is also important because the objective is to identify people who actually reoffended.
 
 For now, I would choose AdaBoost based on validation accuracy and its small generalization gap, while keeping Logistic Regression as a strong alternative. The final decision should also consider nested cross-validation, fairness, and performance on the locked test set after model selection is complete.
+
+

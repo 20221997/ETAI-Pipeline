@@ -10,6 +10,18 @@ from sklearn.metrics import classification_report, confusion_matrix, fbeta_score
 from sklearn.model_selection import cross_validate
 
 
+"""
+Evaluation on the development set: stratified k-fold cross-validation of the whole pipeline
+on several metrics, out-of-fold probabilities and reports, a fairness check and a paired
+comparison of two models. The locked test set is never used here.
+"""
+import numpy as np
+import pandas as pd
+from scipy import stats
+from sklearn.metrics import classification_report, confusion_matrix, fbeta_score, get_scorer, make_scorer
+from sklearn.model_selection import cross_validate
+
+
 def build_scorers(metrics: list) -> dict:
     """
     {name: scorer} for scikit-learn metric names (`accuracy`, `roc_auc`, ...), plus `fbeta_<beta>`
